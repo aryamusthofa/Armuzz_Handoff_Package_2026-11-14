@@ -1,0 +1,6 @@
+16x9 300 frames
+16x9 600 frames
+16x9 900 frames
+16x9 1200 frames
+16x9 1500 frames
+DONE Armuzz_Intro_v10_16x9.mp4 1710 frames

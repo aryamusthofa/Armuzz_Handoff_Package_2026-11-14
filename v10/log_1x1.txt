@@ -1,0 +1,6 @@
+1x1 300 frames
+1x1 600 frames
+1x1 900 frames
+1x1 1200 frames
+1x1 1500 frames
+DONE Armuzz_Intro_v10_1x1.mp4 1710 frames
