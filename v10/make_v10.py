@@ -6,7 +6,7 @@ Efek (semua berbasis waktu video `tv`, 60 fps):
   2. Pattern-interrupt hook di 1.50s (punch-zoom 5% + flash tipis)
   3. Burn-in caption untuk bagian tanpa teks tagline (10.8–14.5s) — untuk autoplay tanpa suara
   4. Loop seamless: 0.55s terakhir cross-fade ke frame pertama (bukan fade ke hitam)
-  5. Audio: fade-in 8 ms (anti-klik) + ekor 0.35 s fade-out cosine + limiter -1.5 dBFS; sumber audio sama untuk semua format
+  5. Audio: fade-in 8 ms (anti-klik) + ekor 0.35 s fade-out cosine + limiter -3.6 dBFS pra-AAC (hasil akhir ≤ -1 dBTP); sumber audio sama untuk semua format
 """
 import sys, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -94,16 +94,18 @@ A = np.frombuffer(aud, np.float32).reshape(-1, 2).copy(); n = len(A)
 A[:int(0.008 * 48000)] *= np.linspace(0, 1, int(0.008 * 48000))[:, None]
 k = int(0.35 * 48000); A[-k:] *= (np.cos(np.linspace(0, np.pi / 2, k)) ** 2)[:, None]
 open("/tmp/_a0.f32", "wb").write(A.tobytes())
-# limiter -1.5 dBFS: AAC re-encode tidak melewati ≈ -1 dBTP (v9 1:1 sempat +0.59 dBTP)
+# limiter -3.6 dBFS pra-AAC (hasil akhir ≤ -1 dBTP): AAC re-encode tidak melewati ≈ -1 dBTP (v9 1:1 sempat +0.59 dBTP)
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", "48000", "-ac", "2", "-i", "/tmp/_a0.f32",
-                "-af", "alimiter=limit=0.84:attack=3:release=40:level=disabled", "-f", "f32le", "/tmp/_a.f32"], check=True)
+                "-af", "alimiter=limit=0.66:attack=3:release=40:level=disabled", "-f", "f32le", "/tmp/_a.f32"], check=True)
 
+if len(sys.argv) > 6 and sys.argv[6] == "audio-only":          # hanya hasilkan audio_v10.m4a (untuk remux tanpa render ulang video)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", "48000", "-ac", "2", "-i", "/tmp/_a.f32", "-c:a", "aac", "-b:a", "256k", "audio_v10.m4a"], check=True); sys.exit()
 # ---------- video ----------
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", SRC, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-f", "f32le", "-ac", "2", "-ar", "48000", "-i", "/tmp/_a.f32",
                         "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-maxrate", "10M", "-bufsize", "20M",
-                        "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                        "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "256k", "-shortest",
                         "-movflags", "+faststart", DST], stdin=subprocess.PIPE)
 F0 = None; i = 0; LOOP = 0.55; DUR = 28.5
 while True:
