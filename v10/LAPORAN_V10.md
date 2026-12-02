@@ -43,4 +43,6 @@ python3 verify_v10.py                 # verifikasi angka
 Dependensi: ffmpeg, python3, numpy, opencv-python, Pillow, font Roboto.
 
 ## Isi paket
-`Armuzz_Intro_v10_{16x9,9x16,1x1,4x5}.mp4` · `make_v10.py` · `track_face.py` · `make_4x5.sh` · `run_all.sh` · `verify_v10.py` · `verify_v10.json` · `facemask.npz` · `audio_v10.m4a` · `v9FixedFinal.srt` · `LAPORAN_V10.md` · `armuzz_handoff_v10.bundle` (repo git lokal, siap di-push)
+`Armuzz_Intro_v10_{16x9,9x16,1x1,4x5}.mp4` · `make_v10.py` · `track_face.py` · `make_4x5.sh` · `run_all.sh` · `verify_v10.py` · `verify_v10.json` · `facemask.npz` · `audio_v10.m4a` · `v9FixedFinal.srt` · `LAPORAN_V10.md`
+
+Semua file v10 juga ada di GitHub: `aryamusthofa/Armuzz_Handoff_Package_2026-11-14` (folder `v10/`).
