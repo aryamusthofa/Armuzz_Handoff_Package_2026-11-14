@@ -4,8 +4,8 @@ Usage:  python3 make_v10.py SRC.mp4 DST.mp4 {16x9|9x16|1x1} [facemask.npz]
 Efek (semua berbasis waktu video `tv`, 60 fps):
   1. Blur+gelapkan pantulan wajah di layar VS Code 7.0–8.5s (mask hasil track_face.py)
   2. Pattern-interrupt hook di 1.50s (punch-zoom 5% + flash tipis)
-  3. Burn-in caption untuk bagian tanpa teks tagline (10.8–14.5s) — untuk autoplay tanpa suara
-  4. Loop seamless: 0.55s terakhir cross-fade ke frame pertama (bukan fade ke hitam)
+  3. Burn-in caption untuk bagian tanpa teks tagline (11.2–14.5s) — untuk autoplay tanpa suara
+  4. Loop seamless: 0.6s terakhir dip-to-dark lalu hook naik dari gelap, frame akhir = frame pertama (tanpa ghost teks)
   5. Audio: fade-in 8 ms (anti-klik) + ekor 0.35 s fade-out cosine + limiter -3.6 dBFS pra-AAC (hasil akhir ≤ -1 dBTP); sumber audio sama untuk semua format
 """
 import sys, subprocess, numpy as np, cv2
@@ -45,7 +45,7 @@ def _font(sz):
     try: f.set_variation_by_axes([100, 600])
     except Exception: pass
     return f
-CAP_Y = {"16x9": 0.80, "9x16": 0.745, "1x1": 0.86}[FMT]; CAP_S = {"16x9": 1.0, "9x16": 1.12, "1x1": 1.05}[FMT]
+CAP_Y = {"16x9": 0.80, "9x16": 0.745, "1x1": 0.86}[FMT]; CAP_S = {"16x9": 1.0, "9x16": 1.3, "1x1": 1.15}[FMT]
 def _caption_layer():
     l1, l2 = "Hi, I'm Armuzz", "Idea. Execute. Results, Special To You."
     f1, f2 = _font(int(26 * CAP_S)), _font(int(34 * CAP_S))
@@ -57,7 +57,7 @@ def _caption_layer():
     d.text((pw / 2, 14 + f1.size / 2), l1, font=f1, fill=(255, 150, 165, 255), anchor="mm")
     d.text((pw / 2, 24 + f1.size + f2.size / 2), l2, font=f2, fill=(255, 255, 255, 255), anchor="mm")
     return np.array(lay).astype(np.float32), pw, ph
-CAP, CPW, CPH = _caption_layer(); CAP_T0, CAP_T1 = 10.8, 14.5
+CAP, CPW, CPH = _caption_layer(); CAP_T0, CAP_T1 = 11.2, 14.5
 def caption(fr, t):
     a = ss((t - CAP_T0) / 0.25) * (1 - ss((t - (CAP_T1 - 0.25)) / 0.25))
     if a <= 0.01: return fr
@@ -114,8 +114,9 @@ while True:
     fr = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32); t = i / FPS
     if F0 is None: F0 = fr.copy()
     fr = punch(fr, t); fr = face_fx(fr, t); fr = caption(fr, t)
-    if t > DUR - LOOP:
-        a = ss((t - (DUR - LOOP)) / (LOOP - 1 / FPS)); fr = fr * (1 - a) + F0 * a
+    if t > DUR - LOOP:                                    # loop: outro meredup ke gelap (27.9–28.2) lalu hook naik dari gelap → frame akhir = frame awal
+        s_ = 1 - ss((t - (DUR - LOOP)) / 0.3); f_ = ss((t - (DUR - LOOP + 0.3)) / (LOOP - 0.3 - 1 / FPS))
+        fr = fr * s_ + F0 * f_
     enc.stdin.write(np.clip(fr, 0, 255).astype(np.uint8).tobytes()); i += 1
     if i % 300 == 0: print(FMT, i, "frames", flush=True)
 enc.stdin.close(); enc.wait(); print("DONE", DST, i, "frames")
