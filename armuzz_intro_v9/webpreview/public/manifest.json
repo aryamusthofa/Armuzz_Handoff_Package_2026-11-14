@@ -1,0 +1,284 @@
+{
+ "landscape": [
+  {
+   "i": 0,
+   "t": 0.0,
+   "scene": "HOOK \u2014 100% AURA"
+  },
+  {
+   "i": 1,
+   "t": 0.75,
+   "scene": "HOOK \u2014 100% AURA"
+  },
+  {
+   "i": 2,
+   "t": 1.5,
+   "scene": "HOOK \u2014 100% AURA"
+  },
+  {
+   "i": 3,
+   "t": 2.25,
+   "scene": "HOOK \u2014 100% AURA"
+  },
+  {
+   "i": 4,
+   "t": 3.0,
+   "scene": "EDITOR FLY-THROUGH"
+  },
+  {
+   "i": 5,
+   "t": 3.75,
+   "scene": "EDITOR FLY-THROUGH"
+  },
+  {
+   "i": 6,
+   "t": 4.5,
+   "scene": "EDITOR FLY-THROUGH"
+  },
+  {
+   "i": 7,
+   "t": 5.25,
+   "scene": "EDITOR FLY-THROUGH"
+  },
+  {
+   "i": 8,
+   "t": 6.0,
+   "scene": "EDITOR FLY-THROUGH"
+  },
+  {
+   "i": 9,
+   "t": 6.75,
+   "scene": "EDITOR FLY-THROUGH"
+  },
+  {
+   "i": 10,
+   "t": 7.5,
+   "scene": "EDITOR FLY-THROUGH"
+  },
+  {
+   "i": 11,
+   "t": 8.25,
+   "scene": "EDITOR FLY-THROUGH"
+  },
+  {
+   "i": 12,
+   "t": 9.0,
+   "scene": "EDITOR FLY-THROUGH"
+  },
+  {
+   "i": 13,
+   "t": 9.75,
+   "scene": "IDENTITY"
+  },
+  {
+   "i": 14,
+   "t": 10.5,
+   "scene": "IDENTITY"
+  },
+  {
+   "i": 15,
+   "t": 11.25,
+   "scene": "IDENTITY"
+  },
+  {
+   "i": 16,
+   "t": 12.0,
+   "scene": "IDENTITY"
+  },
+  {
+   "i": 17,
+   "t": 12.75,
+   "scene": "IDENTITY"
+  },
+  {
+   "i": 18,
+   "t": 13.5,
+   "scene": "IDENTITY"
+  },
+  {
+   "i": 19,
+   "t": 14.25,
+   "scene": "IDENTITY"
+  },
+  {
+   "i": 20,
+   "t": 15.0,
+   "scene": "X DROP"
+  },
+  {
+   "i": 21,
+   "t": 15.75,
+   "scene": "X DROP"
+  },
+  {
+   "i": 22,
+   "t": 16.5,
+   "scene": "X DROP"
+  },
+  {
+   "i": 23,
+   "t": 17.25,
+   "scene": "100-PHOTO WALL"
+  },
+  {
+   "i": 24,
+   "t": 18.0,
+   "scene": "100-PHOTO WALL"
+  },
+  {
+   "i": 25,
+   "t": 18.75,
+   "scene": "100-PHOTO WALL"
+  },
+  {
+   "i": 26,
+   "t": 19.5,
+   "scene": "100-PHOTO WALL"
+  },
+  {
+   "i": 27,
+   "t": 20.25,
+   "scene": "100-PHOTO WALL"
+  },
+  {
+   "i": 28,
+   "t": 21.0,
+   "scene": "OUTRO / CONTACT"
+  },
+  {
+   "i": 29,
+   "t": 21.75,
+   "scene": "OUTRO / CONTACT"
+  },
+  {
+   "i": 30,
+   "t": 22.5,
+   "scene": "OUTRO / CONTACT"
+  },
+  {
+   "i": 31,
+   "t": 23.25,
+   "scene": "OUTRO / CONTACT"
+  },
+  {
+   "i": 32,
+   "t": 24.0,
+   "scene": "OUTRO / CONTACT"
+  },
+  {
+   "i": 33,
+   "t": 24.75,
+   "scene": "OUTRO / CONTACT"
+  },
+  {
+   "i": 34,
+   "t": 25.5,
+   "scene": "OUTRO / CONTACT"
+  },
+  {
+   "i": 35,
+   "t": 26.25,
+   "scene": "OUTRO / CONTACT"
+  },
+  {
+   "i": 36,
+   "t": 27.0,
+   "scene": "OUTRO / CONTACT"
+  },
+  {
+   "i": 37,
+   "t": 27.75,
+   "scene": "OUTRO / CONTACT"
+  },
+  {
+   "i": 38,
+   "t": 28.5,
+   "scene": "OUTRO / CONTACT"
+  }
+ ],
+ "portrait": [
+  {
+   "i": 0,
+   "t": 0.8,
+   "scene": "HOOK \u2014 100% AURA"
+  },
+  {
+   "i": 1,
+   "t": 1.7,
+   "scene": "HOOK \u2014 100% AURA"
+  },
+  {
+   "i": 2,
+   "t": 4.0,
+   "scene": "EDITOR FLY-THROUGH"
+  },
+  {
+   "i": 3,
+   "t": 7.0,
+   "scene": "EDITOR FLY-THROUGH"
+  },
+  {
+   "i": 4,
+   "t": 11.0,
+   "scene": "IDENTITY"
+  },
+  {
+   "i": 5,
+   "t": 14.0,
+   "scene": "IDENTITY"
+  },
+  {
+   "i": 6,
+   "t": 17.8,
+   "scene": "100-PHOTO WALL"
+  },
+  {
+   "i": 7,
+   "t": 20.0,
+   "scene": "100-PHOTO WALL"
+  },
+  {
+   "i": 8,
+   "t": 23.0,
+   "scene": "OUTRO / CONTACT"
+  },
+  {
+   "i": 9,
+   "t": 26.6,
+   "scene": "OUTRO / CONTACT"
+  }
+ ],
+ "scenes": [
+  [
+   0.0,
+   2.6,
+   "HOOK \u2014 100% AURA"
+  ],
+  [
+   2.6,
+   9.3,
+   "EDITOR FLY-THROUGH"
+  ],
+  [
+   9.3,
+   15.0,
+   "IDENTITY"
+  ],
+  [
+   15.0,
+   16.9,
+   "X DROP"
+  ],
+  [
+   16.9,
+   21.0,
+   "100-PHOTO WALL"
+  ],
+  [
+   21.0,
+   28.5,
+   "OUTRO / CONTACT"
+  ]
+ ],
+ "duration": 28.5
+}

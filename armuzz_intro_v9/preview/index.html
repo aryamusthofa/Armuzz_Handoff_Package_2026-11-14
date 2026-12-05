@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Armuzz v10 — Preview</title>
+<style>
+  :root{
+    --bg:#0d0a0e; --card:#16121a; --line:#2a2230;
+    --red:#ff4a63; --hot:#ff6b80; --txt:#efe7ec; --dim:#9a8f97;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font:14px/1.4 -apple-system,Roboto,system-ui,sans-serif}
+  header{display:flex;align-items:center;gap:10px;padding:10px 14px;
+         border-bottom:1px solid var(--line);position:sticky;top:0;
+         background:rgba(13,10,14,.94);backdrop-filter:blur(8px);z-index:5}
+  header b{color:var(--red);font-size:15px}
+  header small{color:var(--dim)}
+  .spacer{flex:1}
+  .seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg button{background:transparent;border:0;color:var(--dim);padding:7px 12px;font:inherit}
+  .seg button.on{background:var(--red);color:#fff}
+  main{padding:14px;display:grid;gap:14px;justify-items:center}
+  .stage{position:relative;width:100%;max-width:980px;background:#000;
+         border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .stage.portrait{max-width:430px}
+  .stage img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+  .stage.portrait img{aspect-ratio:9/16}
+  .badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.66);
+         border:1px solid var(--line);border-radius:999px;padding:5px 10px;
+         font-size:11px;letter-spacing:.06em;color:var(--txt)}
+  .tcode{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.66);
+         border-radius:999px;padding:5px 10px;font-size:11px;color:var(--hot);
+         font-variant-numeric:tabular-nums}
+  .controls{width:100%;max-width:980px;display:grid;gap:10px}
+  .row{display:flex;gap:10px;align-items:center}
+  .btn{background:var(--red);border:0;color:#fff;border-radius:10px;
+       padding:11px 18px;font:600 14px/1 inherit}
+  .btn.ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+  input[type=range]{width:100%;accent-color:var(--red)}
+  .track{display:flex;height:8px;border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+  .track div{height:100%}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--dim)}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .note{max-width:980px;color:var(--dim);font-size:12px;line-height:1.55}
+  .note b{color:var(--txt)}
+</style>
+</head>
+<body>
+<header>
+  <b>ARMUZZ</b><small>v10 preview</small>
+  <span class="spacer"></span>
+  <div class="seg" id="seg">
+    <button data-mode="landscape" class="on">16:9</button>
+    <button data-mode="portrait">9:16</button>
+  </div>
+</header>
+
+<main>
+  <div class="stage" id="stage">
+    <img id="frame" alt="preview frame" />
+    <div class="badge" id="scene">—</div>
+    <div class="tcode" id="tc">0:00.00</div>
+  </div>
+
+  <div class="controls">
+    <div class="track" id="track"></div>
+    <input type="range" id="seek" min="0" max="28.5" step="0.01" value="0" />
+    <div class="row">
+      <button class="btn" id="play">▶ Play</button>
+      <button class="btn ghost" id="prev">◀</button>
+      <button class="btn ghost" id="next">▶</button>
+      <span class="spacer"></span>
+      <small id="meta" style="color:var(--dim)"></small>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="note">
+    <b>Ini storyboard dari renderer asli</b> (frame diambil dari
+    <code>render_frame()</code> yang sama dengan video final), bukan mockup.
+    Interval 0.75s. Video belum di-encode — tekan “gas render” untuk hasil
+    gerak penuh 60fps.
+  </div>
+</main>
+
+<script>
+const COLORS = ["#ff4a63","#ff8a5c","#c46bff","#4aa8ff","#3ddc97","#ffd166"];
+let M = null, mode = "landscape", idx = 0, playing = false, raf = null;
+const $ = s => document.querySelector(s);
+
+function fmt(t){
+  const m = Math.floor(t/60), s = (t%60);
+  return `${m}:${s.toFixed(2).padStart(5,"0")}`;
+}
+function list(){ return M ? M[mode] : []; }
+function nearest(t){
+  const L = list(); if(!L.length) return 0;
+  let best = 0, bd = 1e9;
+  for(const f of L){ const d = Math.abs(f.t - t); if(d < bd){ bd = d; best = f.i; } }
+  return best;
+}
+function render(){
+  const L = list(); if(!L.length) return;
+  const f = L.find(x => x.i === idx) || L[0];
+  $("#frame").src = (mode === "landscape" ? "frames/" : "portrait/") +
+                    String(f.i).padStart(3,"0") + ".jpg";
+  $("#scene").textContent = f.scene;
+  $("#tc").textContent = fmt(f.t);
+  $("#seek").value = f.t;
+  $("#meta").textContent = `${idx+1} / ${L.length} frame · ${L.length>1 ? ((L[1].t-L[0].t).toFixed(2)) : "0"}s/frame`;
+  $("#stage").classList.toggle("portrait", mode === "portrait");
+}
+function play(){
+  playing = true; $("#play").textContent = "❚❚ Pause";
+  let t = parseFloat($("#seek").value);
+  let last = performance.now();
+  const tick = now => {
+    if(!playing) return;
+    t += (now - last)/1000; last = now;
+    if(t >= M.duration){ t = M.duration; playing = false; $("#play").textContent = "▶ Play"; }
+    const ni = nearest(t);
+    if(ni !== idx){ idx = ni; render(); }
+    else { $("#seek").value = t; }
+    if(playing) raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+function pause(){ playing = false; $("#play").textContent = "▶ Play"; cancelAnimationFrame(raf); }
+
+$("#play").onclick = () => playing ? pause() : play();
+$("#seek").oninput = e => { pause(); idx = nearest(parseFloat(e.target.value)); render(); };
+$("#prev").onclick = () => { pause(); idx = Math.max(0, idx-1); render(); };
+$("#next").onclick = () => { pause(); idx = Math.min(list().length-1, idx+1); render(); };
+document.querySelectorAll("#seg button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#seg button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); mode = b.dataset.mode;
+  idx = nearest(parseFloat($("#seek").value)); render();
+});
+
+fetch("manifest.json").then(r => r.json()).then(m => {
+  M = m;
+  const track = $("#track"); track.innerHTML = "";
+  m.scenes.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.style.width = ((s[1]-s[0]) / m.duration * 100) + "%";
+    d.style.background = COLORS[i % COLORS.length];
+    d.style.opacity = .85;
+    d.title = s[2];
+    track.appendChild(d);
+  });
+  $("#legend").innerHTML = m.scenes.map((s,i) =>
+    `<span><i class="dot" style="background:${COLORS[i%COLORS.length]}"></i>${s[2]}</span>`).join("");
+  render();
+}).catch(e => {
+  $("#scene").textContent = "manifest belum siap";
+  console.error(e);
+});
+</script>
+</body>
+</html>

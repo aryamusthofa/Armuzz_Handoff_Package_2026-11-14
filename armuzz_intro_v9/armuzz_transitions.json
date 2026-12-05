@@ -1,0 +1,104 @@
+{
+  "version": "v10",
+  "duration": 28.5,
+  "beat": {
+    "start": 2.23,
+    "period": 0.2716
+  },
+  "boundaries": [
+    {
+      "at": 2.6,
+      "from": "Hook",
+      "to": "Editor",
+      "transition": "punch",
+      "why": "Masuk ke dunia editor terasa 'nyemplung', bukan sekadar pudar."
+    },
+    {
+      "at": 9.3,
+      "from": "Editor",
+      "to": "Identity",
+      "transition": "wipe",
+      "why": "Putih -> gelap paling enak pakai sapuan diagonal."
+    },
+    {
+      "at": 15.0,
+      "from": "Identity",
+      "to": "X Drop",
+      "transition": "glitch",
+      "why": "Impact drop: potongan digital + flash, bukan fade."
+    },
+    {
+      "at": 16.2,
+      "from": "X Drop",
+      "to": "Wall",
+      "transition": "iris",
+      "why": "X membuka jadi 100 foto - reveal dari tengah."
+    },
+    {
+      "at": 21.0,
+      "from": "Wall",
+      "to": "Outro",
+      "transition": "slideUp",
+      "why": "Konten naik seperti sheet, memberi ruang ke teks."
+    }
+  ],
+  "sceneMotion": {
+    "Hook": [
+      "Typewriter per karakter",
+      "Glitch strip saat masuk",
+      "Emoji pop (scale+blur)"
+    ],
+    "Editor": [
+      "Camera Ken-Burns (pan+zoom)",
+      "Screen-slide ke layar VS Code",
+      "Cursor & highlight bergerak"
+    ],
+    "Identity": [
+      "Huruf muncul spring",
+      "Pill pop berurutan",
+      "Partikel X mengalir"
+    ],
+    "X Drop": [
+      "Beat-pulse tiap 8th-note",
+      "Scan highlight menyapu",
+      "Shake halus"
+    ],
+    "Wall": [
+      "Tile pop bergiliran (stagger)",
+      "Zoom pelan 1.00->1.12",
+      "Kartu hero masuk per beat"
+    ],
+    "Outro": [
+      "Typewriter",
+      "CTA pulse 1.0<->1.035",
+      "Cutout breath + sway",
+      "Cursor berkedip"
+    ]
+  },
+  "stuck": [
+    {
+      "from": 12.0,
+      "to": 16.5,
+      "note": "X diam - diff 7.0 -> 0.42"
+    },
+    {
+      "from": 23.25,
+      "to": 27.75,
+      "note": "Outro diam - diff 4.0 -> 0.86"
+    }
+  ],
+  "implemented_in_renderer": {
+    "photo_wall_100": true,
+    "emoji_hook": true,
+    "outro_contact": true,
+    "portrait_native": true,
+    "hud_removed": true,
+    "audio_balance": true,
+    "canvas_interactive": true,
+    "stuck_fix": false,
+    "vscode_screen": false,
+    "camera_slowdown": false,
+    "photos_in_early_scenes": false,
+    "varied_transitions": false
+  }
+}
