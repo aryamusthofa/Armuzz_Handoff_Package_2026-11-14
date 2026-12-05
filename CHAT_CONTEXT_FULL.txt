@@ -1,0 +1,319 @@
+ARMUZZ CREATOR ENGINE — HANDOFF CONTEXT
+Dibuat: 2026-11-14
+Fokus: Armuzz Intro v2.2 / Creator Engine 0.3.0
+
+PENTING
+Paket ini berisi dokumentasi kontinuitas berdasarkan konteks dan catatan proyek yang tersedia. Ini bukan transkrip verbatim semua chat. ZIP source code 0.3.0 dan ZIP tambahan yang disebut pengguna tidak tertanam di sini; lihat 04_ASSETS_AND_DELIVERABLES.md dan 08_SCOPE_AND_CONFIDENCE_NOTES.md.
+
+============================================================
+1. STATUS UTAMA
+============================================================
+
+Proyek: Armuzz Intro v2.2 dibangun melalui Armuzz Creator Engine 0.3.0.
+Arahan inti: lanjutkan dari Armuzz Intro v2.0; jangan mulai dari nol.
+Branch terakhir yang tercatat: feature/intro-music-sync-60fps
+Commit terakhir: be9f64d feat: sync Armuzz intro to user track at 60fps
+Git status terakhir: bersih setelah commit (## feature/intro-music-sync-60fps).
+Path terdahulu: /home/user/armuzz_engine/package/Armuzz_Creator_Engine_0.2.0
+Jangan menganggap sandbox lama atau path tersebut masih aktif.
+
+Output master:
+- Armuzz_Intro_v2.2_Master_16x9.mp4
+- 1280x720, 60 FPS, 27.000 detik
+- H.264 + AAC stereo 48 kHz
+- 15,798,679 bytes
+
+Output TikTok:
+- Armuzz_Intro_v2.2_TikTok_9x16.mp4
+- 1080x1920, 60 FPS, 27.008 detik
+- H.264 + AAC stereo 48 kHz
+- 9,473,154 bytes
+
+Render terakhir dilaporkan exit code 0. Tahap: MASTER -> PORTRAIT -> VALIDATE -> COMPLETE. Validator melaporkan seluruh pemeriksaan true.
+
+============================================================
+2. IDENTITAS DAN ARAH KREATIF
+============================================================
+
+Screenshot 2026-11-11 menampilkan:
+- IDENTITY SYSTEM / 001
+- ARMUZZ
+- X Armuzz
+- Arya Musthofa Roja
+- Ar(ya) + Mu(sthofa) = Armuzz
+- WEB DEV / STREAMER / INFORMATICS
+- Simbol X merah terang bertekstur/glow di latar gelap merah
+
+Revisi terbaru pengguna:
+1) Hapus STREAMER. Pengguna belum menjadi streamer; jangan membuat salah paham.
+2) WEB DEV terlalu spesifik; gunakan kategori yang lebih luas setelah wording mendapat arahan. Jangan menentukan pengganti sendiri.
+3) Visual/tampilan perlu lebih interaktif dan hidup.
+4) CTA akhir "Lagi bangun apa? Cerita di komentar." membingungkan penonton awam yang belum kenal pengguna dan harus diganti.
+5) Pengguna akan memberi revisi lebih spesifik secara bertahap.
+
+Assistant pernah mengusulkan "Ikuti perjalanan Armuzz." tetapi itu belum disetujui dan bukan copy final.
+
+Prinsip kreatif:
+- Jangan mulai ulang dari nol.
+- Jaga maskot dan simbol orisinal.
+- Jangan mengklaim profesi/status yang belum benar.
+- Buat identitas mudah dipahami orang baru dan non-IT.
+- Visual interaktif bukan berarti ramai efek.
+- Jangan menjanjikan viral, views, atau engagement pasti.
+
+Preferensi lebih lama yang masih relevan:
+- Modern, elegan, identitas IT/creator muda.
+- Visual lebih dominan daripada penjelasan panjang.
+- Pernah ada prinsip "0% language / 100% visual understanding" sebagai arah, bukan batas literal.
+- Tidak ingin tema oranye.
+- Pernah menginginkan campuran arah A+B+C dengan A dominan.
+- Konsep opening lama: "Deymm bro… kelihatan orang biasa tapi berbeda"; belum copy final.
+- Target kreatif 37–42 detik pernah muncul dalam diskusi sebelumnya, tetapi output v2.2 aktual adalah 27 detik. Jangan campur dua hal itu.
+
+============================================================
+3. SUMBER AWAL DAN PERJALANAN VERSI
+============================================================
+
+Armuzz Intro v2.0:
+- kamera/gerak 3D
+- animasi maskot
+- editor fly-through
+- particle reveal berbentuk X
+- title dan transisi scene
+- audio/SFX prosedural
+- aset dasar mascot_arya.png dan armuzz_symbol.svg
+- script armuzz_intro.py, armuzz_audio.py, render_all.sh
+- folder legacy-intro-v2 mempertahankan kode dasar
+
+Creator Engine 0.1.0:
+- dashboard lokal
+- Idea Lab
+- Hook Lab dengan empat template (bukan live LLM)
+- Story Builder
+- checklist kesiapan draft
+- project library via localStorage
+- export Markdown
+- aset identitas Armuzz
+
+Creator Engine 0.2.0:
+- Node API server
+- tombol Production Engine
+- local render API menjalankan fixed build command
+- perlindungan render duplikat
+- stage/status dan download output
+- pipeline dua format
+- browser E2E: render nyata sampai selesai, link hasil tampil, tanpa JS page errors, viewport 390px dan 1440px tanpa horizontal overflow
+
+Creator Engine 0.3.0 / Intro v2.2:
+- musik pengguna dan beat sync
+- native 60 FPS, 1620 frame untuk 27 detik
+- hero reveal 15.418 detik
+- SFX lebih sedikit dan lembut
+- export 16:9 dan 9:16
+- validasi output otomatis
+- source dan dashboard berlabel 0.3.0 / v2.2
+
+============================================================
+4. MUSIK DAN SINKRONISASI
+============================================================
+
+File pengguna: X-COOL! (Super Slowed).mp3
+Metadata tercatat: 5,469,060 bytes, 44.1 kHz stereo, sekitar 130.18–130.22 detik.
+File source: engine/assets/X-COOL_Super_Slowed.mp3
+Trim start sumber: 39.000 detik.
+Trim duration: 27.000 detik.
+BPM/pulse analisis: sekitar 103.36 BPM.
+
+Cue video timeline:
+opening_accent 0.580 s
+mascot_entry 2.322 s
+editor_accent 4.656 s
+timeline_sweep 9.718 s
+pre_drop 13.665 s
+hero_drop 15.418 s
+reveal_settle 18.321 s
+outro_entry 22.976 s
+
+Hero reveal pada timeline video 15.418 s, setara kira-kira detik 54.418 pada lagu sumber karena offset 39 detik.
+
+Audio design:
+- musik dominan
+- whoosh halus, rounded thump, tactile tick, satu bell yang dikontrol
+- mengurangi click spam/random bells
+- mild dips pada impact anchor
+- fade-in/fade-out dan normalisasi
+- procedural fallback tetap ada bila lagu eksternal tidak tersedia
+- segmen 9–12 s di video lebih pelan dari bagian lain menurut RMS, sesuai track sumber
+
+RMS/peak:
+0–3: .435/.85
+3–6: .427/.86
+6–9: .384/.84
+9–12: .101/.64
+12–15: .340/.86
+15–18: .349/.89
+18–21: .334/.81
+21–24: .348/.82
+24–27: .312/.81
+
+Pastikan hak/izin penggunaan musik sebelum publikasi; upload oleh pengguna tidak otomatis membuktikan lisensi publikasi.
+
+============================================================
+5. IMPLEMENTASI 0.3.0
+============================================================
+
+File utama yang berubah:
+legacy-intro-v2/armuzz_audio.py
+- trim default 39s dan 27s duration
+- pembacaan FFmpeg stereo float32
+- MUSIC_BPM 103.36 dan cue map
+- music_extract_command() dengan pemeriksaan offset/durasi negatif
+- load_music_clip()
+- SFX disederhanakan dan procedural fallback dipertahankan
+
+legacy-intro-v2/armuzz_intro.py
+- 60 FPS, 1620 frame
+- HERO_DROP 15.418
+- keyframe/transition disesuaikan
+- hook: SIAPA DI BALIK SEMUA INI?
+- subline: DARI IDE, JADI KARYA.
+- CTA lama: Lagi bangun apa? Cerita di komentar. (kini diminta diganti)
+- aset maskot, gerak kamera, editor fly-through, particle X dipertahankan
+
+legacy-intro-v2/render_all.sh
+- 30/60 FPS, default 60
+- chunk/cache checks per FPS
+- audio default offset 39
+- H.264 60fps
+- AAC 256 kbps, 48 kHz stereo
+- loudnorm -14 LUFS
+
+engine/build_release.sh
+- default track di engine/assets
+- 60 FPS, offset 39
+- exports/intro-v2.2/
+- menjalankan master, portrait, validator
+
+engine/portrait_export.py
+- output portrait 60 FPS
+- video 16:9 utuh di panel tengah
+- video sumber blur/dim di background
+
+engine/portrait_profile.json
+- 1080x1920 60 FPS dan copy terbaru
+
+engine/validate_exports.py
+- cek codec, dimensi, FPS, audio codec/rate/channel, duration
+
+server.js dan index.html
+- output path v2.2, API version 0.3.0, dashboard labels versi terbaru
+- keterangan musik mulai 00:39, sekitar 103 BPM, output 60 FPS
+
+tests:
+- tests/test_audio_sync.py (4 tests)
+- tests/test_portrait_export.py
+- tests/server.test.js
+- dokumentasi README/engine README/CHANGELOG diperbarui
+- package version 0.3.0
+
+============================================================
+6. TEST DAN VALIDASI
+============================================================
+
+Sebelum render:
+- npm test: 9 JavaScript tests passed
+- Python tests: 8 passed
+- node --check passed
+- py_compile passed
+- bash -n untuk kedua script passed
+- git diff --check passed
+
+Render:
+- npm run render:intro
+- exit code 0
+- MASTER, PORTRAIT, VALIDATE, COMPLETE
+
+Validator untuk kedua video:
+- H.264
+- dimensi benar
+- 60 FPS
+- AAC
+- 48 kHz
+- stereo
+- durasi sekitar 27 s
+
+Batas QA:
+- still frames pernah dibuat
+- intro_v2_2_contact.jpg pernah diekspor tetapi tidak diperiksa visual oleh assistant
+- browser E2E tercatat untuk UI v0.2.0, bukan pengujian ulang penuh UI v0.3.0
+- jangan klaim visual QA menyeluruh tanpa benar-benar melakukannya
+
+============================================================
+7. RIWAYAT COMMIT
+============================================================
+
+Branch: feature/intro-music-sync-60fps
+be9f64d feat: sync Armuzz intro to user track at 60fps
+8566235 feat: connect dashboard to local production engine
+d6420f6 feat: add dual-format intro production pipeline
+5fe8a23 feat: add vertical creator engine showcase render
+
+Git status terakhir dilaporkan bersih. Source tidak dilaporkan sudah di-push ke GitHub.
+
+============================================================
+8. LINK DELIVERABLES
+============================================================
+
+Master:
+https://d2ol7oe51mr4n9.cloudfront.net/user_3LumxG8yZRcULMFNqYaX50laPD0/485fbf94-330b-4f51-9097-a3e6a08855c1.mp4
+Media ID: 485fbf94-330b-4f51-9097-a3e6a08855c1
+Size: 15,798,679 bytes; HEAD 200 was reported last session.
+
+TikTok:
+https://d2ol7oe51mr4n9.cloudfront.net/user_3LumxG8yZRcULMFNqYaX50laPD0/9e3677e2-c141-4626-9643-a52295a27c68.mp4
+Media ID: 9e3677e2-c141-4626-9643-a52295a27c68
+Size: 9,473,154 bytes; HEAD 200 was reported last session.
+
+Source ZIP 0.3.0 (not embedded in this package):
+https://d2ol7oe51mr4n9.cloudfront.net/user_3LumxG8yZRcULMFNqYaX50laPD0/784d47e7-3e8f-467f-a624-0e19e6731f09.zip
+Media ID: 784d47e7-3e8f-467f-a624-0e19e6731f09
+Size: 6,236,133 bytes; prior session reported upload complete, HEAD 200, unzip -t passed. Re-download failed in handoff creation session.
+
+Initial v2.0 source ZIP:
+https://d2ol7oe51mr4n9.cloudfront.net/user_3LumxG8yZRcULMFNqYaX50laPD0/63809e00-5673-41f1-b790-dc6cbbc92a28.zip
+
+Music upload:
+https://d2ol7oe51mr4n9.cloudfront.net/user_3LumxG8yZRcULMFNqYaX50laPD0/3a2188d2-5460-4be6-839f-01b1563bedf9.mp3
+Media ID: 3a2188d2-5460-4be6-839f-01b1563bedf9
+
+Contact sheet (not visually reviewed):
+https://d2ol7oe51mr4n9.cloudfront.net/user_3LumxG8yZRcULMFNqYaX50laPD0/626bfe24-f73d-401a-a51d-b3bafa0e81ea.jpg
+
+============================================================
+9. ZIP DAN HAL YANG BELUM TERSEDIA
+============================================================
+
+ZIP source Creator Engine 0.3.0 tidak bisa diunduh ulang pada sesi pembuatan handoff, jadi tidak tertanam dalam handoff ZIP ini. Link dan metadata dicatat di atas.
+
+Pengguna juga menyatakan ada ZIP tambahan yang perlu diketahui oleh chat selanjutnya. File tersebut belum terlampir saat dokumentasi ini disusun. Jangan mengarang isi ZIP. Minta upload/unggah ZIP ke chat baru dan inspeksi isinya.
+
+Belum diketahui:
+- CTA final
+- pengganti WEB DEV
+- detail interaktivitas visual
+- apakah durasi akhir tetap 27 detik
+- apakah URL CDN masih aktif pada saat chat baru membukanya
+- source code aktual terkini bila ada update setelah commit terakhir
+
+============================================================
+10. CARA MELANJUTKAN
+============================================================
+
+1. Unggah handoff ZIP ini pada chat baru.
+2. Unggah ZIP tambahan yang tadi disebut pengguna; unggah juga source ZIP 0.3.0 bila tersedia.
+3. Baca semua dokumen dalam handoff.
+4. Inspeksi ZIP aktual sebelum modifikasi.
+5. Jangan mulai dari nol; jangan overwrite versi lama.
+6. Catat revisi baru sebagai requirement, bukan asumsi.
+7. Implementasikan bertahap, tes kode, render hasil, validasi teknis, dan QA visual.
+8. Laporkan jujur apa yang benar-benar selesai dan apa yang belum.
