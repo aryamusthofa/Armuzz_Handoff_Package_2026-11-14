@@ -8,8 +8,8 @@ Dukungan bersifat **opsional dan seikhlasnya** — tidak ada kewajiban apa pun.
   <img src="assets/qris.png" alt="QRIS — Arya Musthofa Gamers Dev" width="320">
 </p>
 
-**Merchant:** ARYA MUSTHOFA GAMERS DEV
-**Metode:** QRIS (bisa dipindai dari semua aplikasi bank/e-wallet yang mendukung QRIS)
+- **Merchant:** ARYA MUSTHOFA GAMERS DEV
+- **Metode:** QRIS (bisa dipindai dari semua aplikasi bank/e-wallet yang mendukung QRIS)
 
 > QRIS ini statis dan hanya untuk menerima dukungan. Tidak ada data pembayaran yang disimpan di repo ini.
 
