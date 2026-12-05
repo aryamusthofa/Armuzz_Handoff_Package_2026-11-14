@@ -4,6 +4,8 @@
 Tanggal pembuatan: **14 November 2026**  
 Fokus utama: **Armuzz Intro v2.2 + Armuzz Creator Engine 0.3.0**
 
+> Suka proyek ini? [Dukung lewat QRIS](DONATE.md) — opsional dan seikhlasnya.
+
 ## Tujuan paket
 
 Paket ini dibuat agar percakapan baru dapat melanjutkan pekerjaan dari keadaan proyek terakhir yang diketahui, bukan memulai dari nol. Isinya mencakup keputusan kreatif, histori versi, struktur implementasi yang diketahui, detail audio dan timing, hasil render, tes dan validasi, aset yang tersedia, perubahan yang baru diminta, serta pekerjaan yang belum dilakukan.
