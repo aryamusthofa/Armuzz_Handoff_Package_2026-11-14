@@ -58,8 +58,8 @@ Prasyarat: Python 3 dan `ffmpeg` (plus Pillow/NumPy sesuai skrip).
 
 ```bash
 cd v11
-bash run_v11.sh          # render master 16:9
-bash make_formats_v11.sh # turunan 9:16, 1:1, 4:5
+bash run_v11.sh          # master 16:9 + portrait 9:16
+bash make_formats_v11.sh # turunan 1:1 dan 4:5
 ```
 
 > `run_v11.sh` memakai path musik dan SFX lokal. Sesuaikan variabel `MUSIC` dan `SFX_DIR` di bagian atas skrip sebelum menjalankan.
@@ -72,9 +72,10 @@ python3 verify_v11.py Armuzz_Intro_v11_16x9.mp4
 
 ## Web Studio Promo (Remotion)
 
-Komponen promo web ada di `src/`. Panduan lengkap: [`src/README.md`](src/README.md).
+Komponen promo web ada di `src/`. Beberapa file pendukung masih disimpan sebagai `.trashed-*`; langkah restore dan cara memakainya ada di [`src/README.md`](src/README.md).
 
 ```bash
+# jalankan di dalam project Remotion yang sudah ada
 npx remotion studio
 npx remotion render ArmuzzWebPromo out/armuzz-web.mp4
 ```
