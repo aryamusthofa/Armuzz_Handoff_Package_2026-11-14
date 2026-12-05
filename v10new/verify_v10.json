@@ -1,0 +1,69 @@
+{
+ "16x9": {
+  "res": "1280x720",
+  "fps": "60/1",
+  "frames": 1710,
+  "dur_v": 28.5,
+  "dur_a": 28.48,
+  "LUFS": -14.21,
+  "TP": -1.77,
+  "lum_mean": 54.8,
+  "edge_lum_min_(t<28)": 5.6,
+  "static_zones_>=1s": 0,
+  "loop_diff_last_vs_first": 1.75,
+  "face_sharp_v9→v10": [
+   297.6,
+   10.8
+  ],
+  "avg_diff_vs_v9_outside_fx": 1.099
+ },
+ "9x16": {
+  "res": "1080x1920",
+  "fps": "60/1",
+  "frames": 1710,
+  "dur_v": 28.5,
+  "dur_a": 28.48,
+  "LUFS": -14.21,
+  "TP": -1.77,
+  "lum_mean": 65.4,
+  "edge_lum_min_(t<28)": 18.4,
+  "static_zones_>=1s": 0,
+  "loop_diff_last_vs_first": 1.67,
+  "face_sharp_v9→v10": [
+   394.9,
+   13.9
+  ],
+  "avg_diff_vs_v9_outside_fx": 1.222
+ },
+ "1x1": {
+  "res": "1080x1080",
+  "fps": "60/1",
+  "frames": 1710,
+  "dur_v": 28.5,
+  "dur_a": 28.48,
+  "LUFS": -14.21,
+  "TP": -1.77,
+  "lum_mean": 57.8,
+  "edge_lum_min_(t<28)": 13.5,
+  "static_zones_>=1s": 0,
+  "loop_diff_last_vs_first": 1.66,
+  "face_sharp_v9→v10": [
+   346.4,
+   12.3
+  ],
+  "avg_diff_vs_v9_outside_fx": 1.24
+ },
+ "4x5": {
+  "res": "1080x1350",
+  "fps": "60/1",
+  "frames": 1710,
+  "dur_v": 28.5,
+  "dur_a": 28.48,
+  "LUFS": -14.21,
+  "TP": -1.77,
+  "lum_mean": 47.1,
+  "edge_lum_min_(t<28)": 2.1,
+  "static_zones_>=1s": 0,
+  "loop_diff_last_vs_first": 1.55
+ }
+}
