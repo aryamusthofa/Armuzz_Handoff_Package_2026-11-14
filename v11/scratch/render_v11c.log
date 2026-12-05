@@ -1,0 +1,16 @@
+=== Armuzz Intro v11 — 30.0s @60fps ===
+jobs=6 chunk=300 conc=3
+Thu Dec  3 11:38:28 WIB 2026
+[1/4] Audio mix...
+ 0- 3s rms=0.155 peak=0.52
+ 3- 6s rms=0.184 peak=0.47
+ 6- 9s rms=0.181 peak=0.47
+ 9-12s rms=0.202 peak=0.53
+12-15s rms=0.215 peak=0.49
+15-18s rms=0.202 peak=0.46
+18-21s rms=0.209 peak=0.50
+21-24s rms=0.189 peak=0.43
+24-27s rms=0.188 peak=0.43
+27-30s rms=0.152 peak=0.48
+Total duration: 30.0s, SR: 48000Hz
+[2/4] Rendering chunks...

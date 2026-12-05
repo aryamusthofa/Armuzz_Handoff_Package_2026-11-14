@@ -1,0 +1,42 @@
+=== Armuzz Intro v11 — 30.0s @60fps ===
+jobs=6 chunk=300 conc=3
+Thu Dec  3 11:52:39 WIB 2026
+[1/4] Audio mix...
+ 0- 3s rms=0.155 peak=0.52
+ 3- 6s rms=0.184 peak=0.47
+ 6- 9s rms=0.181 peak=0.47
+ 9-12s rms=0.202 peak=0.53
+12-15s rms=0.215 peak=0.49
+15-18s rms=0.202 peak=0.46
+18-21s rms=0.209 peak=0.50
+21-24s rms=0.189 peak=0.43
+24-27s rms=0.188 peak=0.43
+27-30s rms=0.152 peak=0.48
+Total duration: 30.0s, SR: 48000Hz
+[2/4] Rendering chunks...
+chunks done
+[3/4] Concat + mux...
+master: /storage/emulated/0/Documents/ProjectUniv/Armuzz_Handoff_Package_2026-11-14/v11/Armuzz_Intro_v11_16x9.mp4
+[4/4] Portrait 9:16...
+0/1800 (0%)
+120/1800 (7%)
+240/1800 (13%)
+360/1800 (20%)
+480/1800 (27%)
+600/1800 (33%)
+720/1800 (40%)
+840/1800 (47%)
+960/1800 (53%)
+1080/1800 (60%)
+1200/1800 (67%)
+1320/1800 (73%)
+1440/1800 (80%)
+1560/1800 (87%)
+1680/1800 (93%)
+portrait done: /storage/emulated/0/Documents/ProjectUniv/Armuzz_Handoff_Package_2026-11-14/v11/Armuzz_Intro_v11_9x16.mp4
+=== DONE ===
+Thu Dec  3 12:26:48 WIB 2026
+-rw-rw----. 1 root everybody 26996879 Dec  3 12:16 /storage/emulated/0/Documents/ProjectUniv/Armuzz_Handoff_Package_2026-11-14/v11/Armuzz_Intro_v11_16x9.mp4
+-rw-rw----. 1 root everybody 13392591 Dec  3 10:18 /storage/emulated/0/Documents/ProjectUniv/Armuzz_Handoff_Package_2026-11-14/v11/Armuzz_Intro_v11_1x1.mp4
+-rw-rw----. 1 root everybody 14733576 Dec  3 10:17 /storage/emulated/0/Documents/ProjectUniv/Armuzz_Handoff_Package_2026-11-14/v11/Armuzz_Intro_v11_4x5.mp4
+-rw-rw----. 1 root everybody 21451513 Dec  3 12:26 /storage/emulated/0/Documents/ProjectUniv/Armuzz_Handoff_Package_2026-11-14/v11/Armuzz_Intro_v11_9x16.mp4

@@ -1,0 +1,74 @@
+{
+  "file": "Armuzz_Intro_v11_9x16.mp4",
+  "probe": {
+    "duration": 30.0,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "nb_frames": 1800,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "sample_rate": 48000,
+    "size_bytes": 21451513
+  },
+  "audio": {
+    "integrated_lufs": -14.1,
+    "true_peak_dbfs": -2.5,
+    "lra_lu": 2.0
+  },
+  "decoded_frames": 1800,
+  "mean_lum": {
+    "min": 9.35,
+    "max": 167.54,
+    "std": 27.67
+  },
+  "static_zone": {
+    "max_run_s": 0.367,
+    "start_s": 21.45
+  },
+  "motion": {
+    "mean_diff": 2.2,
+    "p95_diff": 7.439
+  },
+  "dark_zone": {
+    "max_run_s": 0.083,
+    "start_s": 29.917
+  },
+  "dark_frames_pct": 0.5,
+  "edge_lum": {
+    "min": 7.98,
+    "p05": 20.79
+  },
+  "loop_diff": 0.078,
+  "card_flash_sync": [
+    {
+      "card_t": 17.44,
+      "peak_t": 17.45,
+      "delta_ms": 10.4
+    },
+    {
+      "card_t": 17.983,
+      "peak_t": 18.0,
+      "delta_ms": 17.2
+    },
+    {
+      "card_t": 18.526,
+      "peak_t": 18.533,
+      "delta_ms": 7.3
+    },
+    {
+      "card_t": 19.069,
+      "peak_t": 19.083,
+      "delta_ms": 14.1
+    },
+    {
+      "card_t": 19.612,
+      "peak_t": 19.617,
+      "delta_ms": 4.3
+    }
+  ],
+  "qris": {
+    "ok": true,
+    "prefix": "00020101021126610014COM.GO-JEK.WWW01189360091433730575880210"
+  }
+}
